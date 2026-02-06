@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Raw Olist source tables loaded from CSV."
+    tables:
+      - name: olist_orders
+        description: "Raw orders table."
+        columns:
+          - name: order_id
+            tests: [not_null, unique]
+
+      - name: olist_order_payments
+        description: "Raw order payments table."
+        columns:
+          - name: order_id
+            tests: [not_null]
+
+      - name: olist_customers
+        description: "Raw customers table."
+        columns:
+          - name: customer_id
+            tests: [not_null, unique]

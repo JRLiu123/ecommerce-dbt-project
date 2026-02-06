@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: fact_sales
+    description: "Order-level fact table built from staged orders and payments. One row per order with total_payment."
+    columns:
+      - name: order_id
+        description: "Order primary key."
+        tests:
+          - not_null
+          - unique
+      - name: total_payment
+        description: "Sum of payment_value per order (order-level revenue proxy)."
